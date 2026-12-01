@@ -1207,6 +1207,11 @@ a:hover {
   content: counter(upcoming) ") ";
 }
 
+/* Upcoming programs lists aren't numbered (often a single item) */
+.upcoming-programs .upcoming-item__title::before {
+  content: none;
+}
+
 .upcoming-item__text {
   margin: 0 0 1.15rem;
   max-width: var(--prose);
