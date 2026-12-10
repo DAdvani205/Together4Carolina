@@ -196,3 +196,137 @@
   goTo(0, true);
   }
 })();
+
+(function () {
+  // Single source of truth for impact metrics — update values here.
+  var IMPACT_METRICS = [
+    { value: 155, label: "families served" },
+    { value: 718, label: "individuals served" },
+    { value: 395, label: "children served" },
+    { value: 4600, suffix: "+", label: "pounds of food" },
+    { value: 530, label: "pounds of fresh produce" },
+    { value: 170, label: "turkeys" },
+    { value: 4500, suffix: "+", label: "diapers and training pants" },
+    { value: 500, suffix: "+", label: "children's personal care products" },
+    { value: 550, suffix: "+", label: "new or gently used winter clothing items" },
+  ];
+
+  var grid = document.querySelector("[data-impact-grid]");
+  if (!grid) return;
+
+  var DURATION_MS = 2000;
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function formatNumber(n) {
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  var valueEls = IMPACT_METRICS.map(function (metric) {
+    var li = document.createElement("li");
+    li.className = "impact-numbers__item";
+
+    if (metric.approximate) {
+      var approx = document.createElement("span");
+      approx.className = "impact-numbers__approx";
+      approx.textContent = "Approximately";
+      li.appendChild(approx);
+    }
+
+    var valueEl = document.createElement("p");
+    valueEl.className = "impact-numbers__value";
+    valueEl.setAttribute("aria-label", [
+      metric.approximate ? "Approximately" : "",
+      formatNumber(metric.value) + (metric.suffix || ""),
+      metric.label,
+    ]
+      .filter(Boolean)
+      .join(" "));
+
+    var numberSpan = document.createElement("span");
+    numberSpan.setAttribute("data-impact-number", "");
+    numberSpan.textContent = prefersReducedMotion ? formatNumber(metric.value) : "1";
+    valueEl.appendChild(numberSpan);
+
+    if (metric.suffix) {
+      var suffixSpan = document.createElement("span");
+      suffixSpan.className = "impact-numbers__suffix";
+      suffixSpan.setAttribute("aria-hidden", "true");
+      suffixSpan.textContent = metric.suffix;
+      valueEl.appendChild(suffixSpan);
+    }
+
+    var labelEl = document.createElement("p");
+    labelEl.className = "impact-numbers__label";
+    labelEl.textContent = metric.label;
+
+    li.appendChild(valueEl);
+    li.appendChild(labelEl);
+    grid.appendChild(li);
+
+    return { el: numberSpan, target: metric.value };
+  });
+
+  var animated = false;
+
+  function setFinalValues() {
+    valueEls.forEach(function (item) {
+      item.el.textContent = formatNumber(item.target);
+    });
+  }
+
+  function animateCounters() {
+    if (animated) return;
+    animated = true;
+
+    if (prefersReducedMotion) {
+      setFinalValues();
+      return;
+    }
+
+    var start = null;
+
+    function frame(timestamp) {
+      if (start === null) start = timestamp;
+      var progress = Math.min((timestamp - start) / DURATION_MS, 1);
+      var eased = easeOutCubic(progress);
+
+      valueEls.forEach(function (item) {
+        var current = 1 + (item.target - 1) * eased;
+        item.el.textContent = formatNumber(current);
+      });
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        setFinalValues();
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  var section = document.getElementById("impact-numbers");
+  if (!section || !("IntersectionObserver" in window)) {
+    animateCounters();
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounters();
+          observer.disconnect();
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe(section);
+})();
