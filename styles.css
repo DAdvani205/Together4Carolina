@@ -940,41 +940,45 @@ a:hover {
 
 .impact-numbers__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 11.5rem));
+  grid-template-columns: repeat(3, minmax(0, 14rem));
   gap: 3rem 4rem;
   margin: 0;
-  padding: 0;
+  padding: 2rem 2.25rem;
   list-style: none;
   justify-content: start;
   justify-items: start;
+  width: fit-content;
+  max-width: 100%;
+  background: transparent;
+  border: 2.5px solid #1a5c45;
+  border-radius: var(--radius-lg);
+  box-sizing: border-box;
 }
 
 .impact-numbers__item {
   margin: 0;
   width: 100%;
-  max-width: 11.5rem;
-  aspect-ratio: 1;
+  max-width: 14rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.85rem 0.7rem;
-  border: 2.5px solid #d4a017;
-  border-radius: 50%;
-  background: #fde7c8;
+  padding: 0.35rem 0.25rem;
+  border: none;
+  background: transparent;
   box-sizing: border-box;
 }
 
 @media (max-width: 520px) {
   .impact-numbers__grid {
-    grid-template-columns: repeat(3, minmax(0, 6.75rem));
+    grid-template-columns: repeat(3, minmax(0, 7.25rem));
     gap: 1.75rem 1.5rem;
+    padding: 1.25rem 1rem;
   }
 
   .impact-numbers__item {
-    max-width: 6.75rem;
-    padding: 0.45rem 0.35rem;
+    max-width: 7.25rem;
   }
 }
 
@@ -1004,7 +1008,7 @@ a:hover {
 
 .impact-numbers__label {
   margin: 0.4rem 0 0;
-  max-width: 10.5rem;
+  max-width: 12rem;
   font-size: clamp(0.92rem, 1.6vw, 1.1rem);
   font-weight: 600;
   line-height: 1.3;
