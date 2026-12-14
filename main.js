@@ -200,14 +200,14 @@
 (function () {
   // Single source of truth for impact metrics — update values here.
   var IMPACT_METRICS = [
-    { value: 155, label: "families served" },
-    { value: 718, label: "individuals served" },
-    { value: 395, label: "children served" },
-    { value: 4600, suffix: "+", label: "pounds of food" },
-    { value: 530, label: "pounds of fresh produce" },
+    { value: 228, label: "families served" },
+    { value: 1067, label: "individuals served" },
+    { value: 578, label: "children served" },
+    { value: 6000, suffix: "+", label: "pounds of food" },
+    { value: 1000, suffix: "+", label: "pounds of fresh produce" },
     { value: 170, label: "turkeys" },
-    { value: 4500, suffix: "+", label: "diapers and training pants" },
-    { value: 500, suffix: "+", label: "children's personal care products" },
+    { value: 4600, suffix: "+", label: "diapers and training pants" },
+    { value: 600, suffix: "+", label: "children's personal care products" },
     { value: 550, suffix: "+", label: "new or gently used winter clothing items" },
   ];
 
